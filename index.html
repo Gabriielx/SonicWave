@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicWave - Sua Música, Seu Ritmo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --secondary: #00CEC9;
+            --accent: #FD79A8;
+            --dark: #2D3436;
+            --light: #F8F9FA;
+            --gray: #636E72;
+            --gray-light: #DFE6E9;
+            --gradient-1: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 50%, #FD79A8 100%);
+            --gradient-2: linear-gradient(135deg, #00CEC9 0%, #6C5CE7 100%);
+            --gradient-3: linear-gradient(135deg, #FD79A8 0%, #FDCB6E 100%);
+            --shadow: 0 10px 40px rgba(108, 92, 231, 0.15);
+            --shadow-lg: 0 20px 60px rgba(108, 92, 231, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(248, 249, 250, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(108, 92, 231, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            opacity: 0.08;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero-content h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 15%;
+            right: -5%;
+            animation-delay: 2s;
+        }
+
+        .floating-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .floating-card span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .view-all:hover {
+            gap: 1rem;
+        }
+
+        /* Genres Section */
+        .genres-section {
+            background: linear-gradient(180deg, var(--light) 0%, rgba(108, 92, 231, 0.03) 100%);
+        }
+
+        .genres-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .genre-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .genre-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .genre-card:hover::before {
+            opacity: 1;
+        }
+
+        .genre-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .genre-card:hover * {
+            color: white !important;
+            position: relative;
+            z-index: 1;
+        }
+
+        .genre-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .genre-card:nth-child(1) .genre-icon { background: linear-gradient(135deg, #FF6B6B, #EE5A24); color: white; }
+        .genre-card:nth-child(2) .genre-icon { background: linear-gradient(135deg, #4ECDC4, #44A3AA); color: white; }
+        .genre-card:nth-child(3) .genre-icon { background: linear-gradient(135deg, #45B7D1, #96CEB4); color: white; }
+        .genre-card:nth-child(4) .genre-icon { background: linear-gradient(135deg, #F9CA24, #F0932B); color: white; }
+        .genre-card:nth-child(5) .genre-icon { background: linear-gradient(135deg, #6C5CE7, #A29BFE); color: white; }
+        .genre-card:nth-child(6) .genre-icon { background: linear-gradient(135deg, #FD79A8, #FDCB6E); color: white; }
+
+        .genre-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            transition: color 0.4s ease;
+        }
+
+        .genre-count {
+            font-size: 0.85rem;
+            color: var(--gray);
+            transition: color 0.4s ease;
+        }
+
+        /* Top Tracks Section */
+        .top-tracks-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tracks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .track-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.08);
+            cursor: pointer;
+        }
+
+        .track-item:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+
+        .track-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            width: 30px;
+            text-align: center;
+        }
+
+        .track-cover {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .track-info {
+            flex: 1;
+        }
+
+        .track-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .track-artist {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .track-duration {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .track-play {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .track-item:hover .track-play {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Player Section */
+        .player-section {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.05) 0%, rgba(0, 206, 201, 0.05) 100%);
+        }
+
+        .player-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .player-info {
+            text-align: center;
+        }
+
+        .player-cover {
+            width: 280px;
+            height: 280px;
+            border-radius: 24px;
+            object-fit: cover;
+            margin: 0 auto 2rem;
+            box-shadow: var(--shadow-lg);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .player-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-info p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+            color: white;
+        }
+
+        .control-btn.play {
+            width: 65px;
+            height: 65px;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .spotify-embed {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* Videos Section */
+        .videos-section {
+            background: white;
+        }
+
+        .videos-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            overflow: hidden;
+        }
+
+        .video-thumbnail iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .video-channel {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-channel i {
+            color: #FF0000;
+        }
+
+        /* Playlists Section */
+        .playlists-section {
+            background: linear-gradient(180deg, rgba(0, 206, 201, 0.03) 0%, var(--light) 100%);
+        }
+
+        .playlists-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .playlist-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+            cursor: pointer;
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .playlist-cover-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .playlist-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .playlist-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .playlist-card:hover .playlist-overlay {
+            opacity: 1;
+        }
+
+        .playlist-play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .playlist-play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .playlist-info {
+            padding: 1.5rem;
+        }
+
+        .playlist-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .playlist-meta {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .playlist-meta i {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo-text {
+            -webkit-text-fill-color: white;
+            background-clip: unset;
+            color: white;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom i {
+            color: var(--accent);
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 1024px) {
+            .hero-container, .player-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { order: -1; max-width: 500px; margin: 0 auto; }
+            .player-info { margin-bottom: 2rem; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(248, 249, 250, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid rgba(108, 92, 231, 0.1);
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .genres-grid { grid-template-columns: repeat(2, 1fr); }
+            .videos-grid, .playlists-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .track-play { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2rem; }
+            .genres-grid { grid-template-columns: 1fr; }
+            .player-cover { width: 200px; height: 200px; }
+        }
+
+        /* Animation class */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-wave-square"></i>
+                </div>
+                <span class="logo-text">SonicWave</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#genres">Gêneros</a></li>
+                <li><a href="#top-tracks">Top Músicas</a></li>
+                <li><a href="#player">Player</a></li>
+                <li><a href="#playlists">Playlists</a></li>
+                <li><a href="#videos">Vídeos</a></li>
+            </ul>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <h1>Sua Música.<br><span>Seu Ritmo.</span></h1>
+                <p>Descubra, explore e compartilhe suas músicas favoritas em um só lugar. Uma experiência sonora única e personalizada.</p>
+                <div class="hero-buttons">
+                    <a href="#player" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Ouvir Agora
+                    </a>
+                    <a href="#playlists" class="btn btn-outline">
+                        <i class="fas fa-list-music"></i> Minhas Playlists
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=600&fit=crop" alt="Música">
+                <div class="floating-card floating-card-1">
+                    <i class="fas fa-headphones"></i>
+                    <span>10K+ Músicas</span>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <i class="fas fa-heart"></i>
+                    <span>500+ Favoritas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gêneros Section -->
+    <section class="genres-section" id="genres">
+        <div class="section-header max-width">
+            <div>
+                <h2 class="section-title">Explore Gêneros</h2>
+                <p class="section-subtitle">Encontre o ritmo perfeito para o seu momento</p>
+            </div>
+            <a href="#" class="view-all">Ver Todos <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="genres-grid fade-in">
+            <div class="genre-card">
+                <div class="genre-icon"><i class="fas fa-fire"></i></div>
+                <h3 class="genre-name">Pop</h3>
+                <p class="genre-count">2.4k Músicas</p>
+            </div>
+            <div class="genre-card">
+                <div class="genre-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="genre-name">Rock</h3>
+                <p class="genre-count">1.8k Músicas</p>
+            </div>
+            <div class="genre-card">
+                <div class="genre-icon"><i class="fas fa-gem"></i></div>
+                <h3 class="genre-name">Hip Hop</h3>
+                <p class="genre-count">3.1k Músicas</p>
+            </div>
+            <div class="genre-card">
+                <div class="genre-icon"><i class="fas fa-guitar"></i></div>
+                <h3 class="genre-name">Indie</h3>
+                <p class="genre-count">950 Músicas</p>
+            </div>
+            <div class="genre-card">
+                <div class="genre-icon"><i class="fas fa-sliders-h"></i></div>
+                <h3 class="genre-name">Eletrônica</h3>
+                <p class="genre-count">2.9k Músicas</p>
+            </div>
+            <div class="genre-card">
+                <div class="genre-icon"><i class="fas fa-mug-hot"></i></div>
+                <h3 class="genre-name">Jazz / Lo-Fi</h3>
+                <p class="genre-count">1.2k Músicas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Tracks Section -->
+    <section id="top-tracks">
+        <div class="section-header max-width">
+            <div>
+                <h2 class="section-title">Músicas em Alta</h2>
+                <p class="section-subtitle">As mais tocadas da semana na nossa comunidade</p>
+            </div>
+        </div>
+        <div class="top-tracks-container fade-in">
+            <div class="tracks-list">
+                <div class="track-item">
+                    <span class="track-number">01</span>
+                    <img class="track-cover" src="data:image/jpeg;base64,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" alt="Cover">
+                    <div class="track-info">
+                        <h4 class="track-title">Eu Te Seguro</h4>
+                        <p class="track-artist">Panda</p>
+                    </div>
+                    <span class="track-duration">3:45</span>
+                    <button class="track-play"><i class="fas fa-play"></i></button>
+                </div>
+                <div class="track-item">
+                    <span class="track-number">02</span>
+                    <img class="track-cover" src="https://th.bing.com/th/id/OIP.1xfXlVHSBJqKgw-LuckiVwHaHa?w=160&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Cover">
+                    <div class="track-info">
+                        <h4 class="track-title">Reliquia do 2</h4>
+                        <p class="track-artist">DJ Gu, MC Vine7 e outros</p>
+                    </div>
+                    <span class="track-duration">4:12</span>
+                    <button class="track-play"><i class="fas fa-play"></i></button>
+                </div>
+                <div class="track-item">
+                    <span class="track-number">03</span>
+                    <img class="track-cover" src="https://th.bing.com/th/id/OIP.-y_sUnm93yUjcmnFO1BNwwHaEK?w=318&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Cover">
+                    <div class="track-info">
+                        <h4 class="track-title">Diário de um Cafajeste</h4>
+                        <p class="track-artist">DJ Oreia, MC Lele JP e outros</p>
+                    </div>
+                    <span class="track-duration">2:58</span>
+                    <button class="track-play"><i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Section -->
+    <section class="player-section" id="player">
+        <div class="player-container fade-in">
+            <div class="player-info">
+                <img class="player-cover" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=400&h=400&fit=crop" alt="Atual Cover">
+                <h3>Tocando Agora</h3>
+                <p>Selecione ou escute nossa rádio principal abaixo</p>
+                <div class="player-controls">
+                    <button class="control-btn"><i class="fas fa-backward"></i></button>
+                    <button class="control-btn play"><i class="fas fa-play"></i></button>
+                    <button class="control-btn"><i class="fas fa-forward"></i></button>
+                </div>
+            </div>
+            <!-- Spotify Integrado -->
+            <div class="spotify-embed">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoNa3XF?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos-section" id="videos">
+        <div class="section-header max-width">
+            <div>
+                <h2 class="section-title">Clipes & Vídeos</h2>
+                <p class="section-subtitle">Assista aos conteúdos visuais em destaque</p>
+            </div>
+        </div>
+        <div class="videos-grid fade-in">
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/OLURGq3VdNM?si=OeCNW6dkf9UFCiym&amp;start=41" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h4 class="video-title">Di Paullo e Paulino - Di Paullo & Paulino Part. Esp. Leonardo - Nada Mudou - "DVD Não Desista"</h4>
+                    <p class="video-channel"><i class="fab fa-youtube"></i> Di paullo Paulinho</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/y3dGEgvX_pU?si=QCTDU4L6spyPEKIO&amp;start=3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h4 class="video-title">Bruno & Marrone - Boate Azul / Sublime Renúncia / Meu Primeiro Amor (Lejania) (Pseudo Vídeo)</h4>
+                    <p class="video-channel"><i class="fab fa-youtube"></i> Bruno e Marrone</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Playlists Section -->
+    <section class="playlists-section" id="playlists">
+        <div class="section-header max-width">
+            <div>
+                <h2 class="section-title">Nossas Playlists</h2>
+                <p class="section-subtitle">Curadorias exclusivas separadas para você</p>
+            </div>
+        </div>
+        <div class="playlists-grid fade-in">
+            <div class="playlist-card">
+                <div class="playlist-cover-wrapper">
+                    <img class="playlist-cover" src="https://www.tribunapr.com.br/wp-content/uploads/2022/10/30083412/sertanejo-freepik.jpg" alt="Playlist">
+                    <div class="playlist-overlay">
+                        <button class="playlist-play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                <div class="playlist-info">
+                    <h3 class="playlist-name">Sertanejo</h3>
+                    <div class="playlist-meta">
+                        <span><i class="fas fa-music"></i> 42 Músicas</span>
+                        <span><i class="fas fa-clock"></i> 2h 15m</span>
+                    </div>
+                </div>
+            </div>
+            <div class="playlist-card">
+                <div class="playlist-cover-wrapper">
+                    <img class="playlist-cover" src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=400&h=300&fit=crop" alt="Playlist">
+                    <div class="playlist-overlay">
+                        <button class="playlist-play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                <div class="playlist-info">
+                    <h3 class="playlist-name">Funk pro Fim de Semana</h3>
+                    <div class="playlist-meta">
+                        <span><i class="fas fa-music"></i> 60 Músicas</span>
+                        <span><i class="fas fa-clock"></i> 3h 40m</span>
+                    </div>
+                </div>
+            </div>
+            <div class="playlist-card">
+                <div class="playlist-cover-wrapper">
+                    <img class="playlist-cover" src="https://cdn.lugares.eco.br/upload/dn_arquivo/2022/07/pantanal-boiada.jpg" alt="Playlist">
+                    <div class="playlist-overlay">
+                        <button class="playlist-play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                <div class="playlist-info">
+                    <h3 class="playlist-name">Modão</h3>
+                    <div class="playlist-meta">
+                        <span><i class="fas fa-music"></i> 102 Músicas</span>
+                        <span><i class="fas fa-clock"></i> 11h 55m</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">SonicWave</span>
+                <p>Criando conexões únicas através do som. A plataforma definitiva para quem vive e respira música diariamente.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#genres">Gêneros</a></li>
+                    <li><a href="#top-tracks">Músicas Populares</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="#player">Player Online</a></li>
+                    <li><a href="#playlists">Playlists Criadas</a></li>
+                    <li><a href="#videos">Clipes Musicais</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Fale Conosco</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SonicWave. Feito com <i class="fas fa-heart"></i> para amantes da boa música.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Integrado -->
+    <script>
+        // Menu Responsivo Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Fechar o menu ao clicar em qualquer link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-xmark');
+            });
+        });
+
+        // Efeito Header Fixo com Sombra ao Rolar
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
+                header.style.background = 'rgba(248, 249, 250, 0.95)';
+            } else {
+                header.style.boxShadow = 'none';
+                header.style.background = 'rgba(248, 249, 250, 0.85)';
+            }
+        });
+
+        // Animação Elementos surgindo na tela (Fade In Scroll)
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Roda a animação apenas uma vez
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
